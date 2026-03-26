@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> PRACTICE ACTIVITY </title>
+
+<style>
+    body {
+        margin: 0;
+        font-family:Georgia, 'Times New Roman', Times, serif;
+        background-color: #632024; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        background-color: #d2c8be;
+        padding: 25px;
+        border-radius: 15px;
+        width: 900px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
+        display: flex;              /* makes title + boxes side by side */
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    /* title on the left */
+    .container h1 {
+        flex: 1;
+        text-align: left;
+        display: flex;
+        align-items: center;
+    }
+
+    .row {
+        flex: 2;
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    .box {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        text-align: center;
+    }
+
+    button {
+        padding: 8px 12px;
+        margin-top: 10px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        background-color: #4a90e2;
+        color: white;
+    }
+
+    button:hover {
+        background-color: #357abd;
+    }
+</style> 
+</head>
+
+<body>
+
+<div class="container"> 
+    <h1>Saving Money Progress Tracker</h1>
+
+    <div class="row">
+        <div class="box">
+            <h2>FOR loop (Fixed Number of Weeks)</h2>
+            <button onclick="forLoopSaving()">Start FOR LOOP</button>
+            <div id="forResult"></div>
+        </div>
+
+        <div class="box">
+            <h2>WHILE Loop (Save Until Goal)</h2>
+            <button onclick="whileLoopSaving()">Start WHILE LOOP</button>
+            <div id="whileResult"></div>
+        </div>
+
+        <div class="box">
+            <h2>DO-WHILE Loop (Save At least Once)</h2>
+            <button onclick="doWhileLoopSaving()">Start DO WHILE Loop</button>
+            <div id="doWhileResult"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+function forLoopSaving() {
+    let result = document.getElementById("forResult");
+
+    if (result.innerHTML !== "") {
+        result.innerHTML = "";
+        return;
+    }
+
+    let weeklySave = 1000;
+    let total = 0;
+
+    for (let week = 1; week <= 5; week++) {
+        total += weeklySave;
+        result.innerHTML +=
+            "<p> Week " + week + ": Total Savings = Php " + total + "</p>";
+    }
+}
+
+function whileLoopSaving() {
+    let result = document.getElementById("whileResult");
+
+    if (result.innerHTML !== "") {
+        result.innerHTML = "";
+        return;
+    }
+
+    let weeklySave = 6000;
+    let total = 0;
+    let goal = 60000;
+    let week = 1;
+    let output = "";
+
+    while (total < goal) {
+        total += weeklySave;
+        output += "<p> Week " + week + ": Total Savings = Php " + total + "</p>";
+        week++;
+    }
+
+    output += "<strong> Goal Reached! </strong>";
+    result.innerHTML = output;
+}
+
+function doWhileLoopSaving() {
+    let result = document.getElementById("doWhileResult");
+
+    // TOGGLE
+    if (result.innerHTML !== "") {
+        result.innerHTML = "";
+        return;
+    }
+
+    let weeklySave = 5679;
+    let total = 0;
+    let goal = 56890;
+    let week = 1;
+    let output = "";
+
+    do {
+        total += weeklySave;
+        output += "<p> Week " + week + ": Total Savings = Php " + total + "</p>";
+        week++;
+    } while (total < goal);
+
+    output += "<strong> Goal Reached! </strong>";
+    result.innerHTML = output;
+}
+</script>
+
+</body>
+</html>
